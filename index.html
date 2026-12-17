@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Year in AI · The Build Log</title>
+  <meta name="description" content="One person, a fleet of AI agents, and a year of shipping — fifty builds, most measured in days, not weeks.">
+  <meta name="author" content="Christopher Modjeska">
+  <meta name="theme-color" content="#05060f">
+  <link rel="canonical" href="https://sureiya.github.io/my-year-in-ai/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="My Year in AI · The Build Log">
+  <meta property="og:description" content="One person. A fleet of AI agents. Fifty builds in a year — most measured in days, not weeks.">
+  <meta property="og:url" content="https://sureiya.github.io/my-year-in-ai/">
+  <meta property="og:image" content="https://sureiya.github.io/my-year-in-ai/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Year in AI · The Build Log">
+  <meta name="twitter:description" content="One person. A fleet of AI agents. Fifty builds in a year — most measured in days, not weeks.">
+  <meta name="twitter:image" content="https://sureiya.github.io/my-year-in-ai/og-card.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Deep-space backdrop -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a" aria-hidden="true"></div>
+  <div class="nebula nebula-b" aria-hidden="true"></div>
+  <div class="nebula nebula-c" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="My Year in AI — back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+          <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-24 20 20)"/>
+          <ellipse cx="20" cy="20" rx="14" ry="5.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55" transform="rotate(32 20 20)"/>
+          <circle cx="34" cy="13" r="2" fill="#5ee7ff"/>
+        </svg>
+        <span>MY YEAR <em>IN</em> AI</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#log">The log</a>
+        <a href="#numbers">Raw numbers</a>
+        <button class="share-btn" id="share-top" type="button" aria-label="Copy page link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Share</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Mission log · one year</p>
+        <h1>
+          <span class="title-line">MY YEAR</span>
+          <span class="title-line title-gradient">IN AI</span>
+        </h1>
+        <p class="hero-lede">
+          One person. A fleet of AI agents. Fifty-something things built in a year —
+          <strong>most measured in days, not weeks.</strong>
+        </p>
+        <dl class="hero-stats" aria-label="Headline numbers">
+          <div>
+            <dt>Builds this year</dt>
+            <dd><span data-count="51">51</span></dd>
+          </div>
+          <div>
+            <dt>Biggest single sprint</dt>
+            <dd><span data-count="3654">3,654</span> commits</dd>
+          </div>
+          <div>
+            <dt>AI compute cost</dt>
+            <dd><span data-prefix="≈$" data-count="12">≈$12</span><em>/day</em></dd>
+          </div>
+          <div>
+            <dt>Rigs auto-validated</dt>
+            <dd><span data-count="41">41</span>/41</dd>
+          </div>
+          <div>
+            <dt>Lines of code written</dt>
+            <dd><span data-prefix="≈" data-count="955" data-suffix="K">≈955K</span></dd>
+          </div>
+          <div>
+            <dt>Tokens read</dt>
+            <dd><strong class="static-stat">66.7B</strong><em>cached</em></dd>
+          </div>
+          <div>
+            <dt>Tokens generated</dt>
+            <dd><strong class="static-stat">552M</strong><em>+</em></dd>
+          </div>
+          <div>
+            <dt>Workhorse model</dt>
+            <dd>DeepSeek Flash</dd>
+          </div>
+        </dl>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#log">Read the build log</a>
+          <a class="btn btn-ghost" href="#numbers">Peek at the numbers</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="planet-stage">
+          <div class="orbit orbit-1"><span class="satellite"></span></div>
+          <div class="orbit orbit-2"><span class="satellite satellite-cyan"></span></div>
+          <div class="orbit orbit-3"><span class="satellite satellite-pink"></span></div>
+          <div class="planet">
+            <div class="planet-glow"></div>
+            <div class="planet-band"></div>
+          </div>
+          <div class="planet-tag tag-1">DESIGN</div>
+          <div class="planet-tag tag-2">BUILD</div>
+          <div class="planet-tag tag-3">TEST</div>
+          <div class="planet-tag tag-4">SHIP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The log -->
+    <section class="section log-section" id="log">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">01 · The flight log</p>
+        <h2>What actually got built</h2>
+        <p class="section-intro">Roughly chronological. The rail on the left shows where each stretch falls in the year; the chip on each entry shows how long it took.</p>
+      </div>
+
+      <div class="legend-inline" aria-hidden="true">
+        <span class="l-start">Start</span><i></i><span class="l-spring">Spring</span><i></i><span class="l-summer">Summer</span><i></i><span class="l-fall">Fall</span><i></i><span class="l-now">Now</span>
+      </div>
+
+      <div class="log-layout">
+        <aside class="log-rail" aria-hidden="true">
+          <div class="rail-line"></div>
+          <div class="rail-node rail-start" style="top:0%"><span>Start</span></div>
+          <div class="rail-node rail-spring" style="top:25%"><span>Spring</span></div>
+          <div class="rail-node rail-summer" style="top:50%"><span>Summer</span></div>
+          <div class="rail-node rail-fall" style="top:75%"><span>Fall</span></div>
+          <div class="rail-node rail-now" style="top:100%"><span>Now</span></div>
+        </aside>
+
+        <ol class="build-log">
+          <li class="entry reveal">
+            <span class="entry-no">01</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Decompiled a 42 MB game client and wrote a renamer for its 16,253 files</h4>
+                <span class="time-chip t-fast">⚡ a weekend</span>
+              </div>
+              <p>Ran a decompiler over a closed client, then wrote scripts that hash-rename and canonicalize the output.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 2 scripts</li><li class="meta"><b>Tokens</b> ≈6B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">02</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a resume builder that passes applicant-tracking systems</h4>
+                <span class="time-chip t-month">5 weeks</span>
+              </div>
+              <p>Templates, PDF export, AI rewriting and job scoring — my first big product with one AI pair programmer.</p>
+              <ul class="entry-proof"><li>~40k lines</li><li>~220 commits</li><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 33K</li><li class="meta"><b>Tokens</b> ≈18B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">03</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Forked two schema-to-code generators</h4>
+                <span class="time-chip t-fast">a few days</span>
+              </div>
+              <p>Migrated one fork to Zod 4 and made small tweaks to the other.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> ≈350</li><li class="meta"><b>Tokens</b> ≈1B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">04</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Ran a community script pack and open-source plugin collections for an MMORPG</h4>
+                <span class="time-chip t-fast">evenings</span>
+              </div>
+              <p>Installed a third-party script pack and three community plugin suites, then forked the Microbot client with 9 commits of compatibility fixes.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 9 commits</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">05</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Designed an LLM planning agent that drives gameplay through a game-client API</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Planning, memory, human-like pacing — plus 500 scraped API-doc pages to teach it.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> ≈2.1K</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">06</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Fixed and rebased a fork of a game speed-adjustment tool onto the newest Proton</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Compile fixes, build quirks, and an automated build-and-release pipeline.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> ≈1K</li><li class="meta"><b>Tokens</b> ≈1B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">07</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a browser-driven tool server for job hunting</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Search, listings and messaging workflows driven through a real browser — 9 commits, one sitting.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> Claude</li><li class="meta"><b>Lines</b> ≈1.9K</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">08</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Ran a month-long scripted job-search campaign</h4>
+                <span class="time-chip t-week">a week to set up</span>
+              </div>
+              <p>Daily scans, scoring, tailored résumés and cover letters, and an application tracker — 40 runs, 22,154 checks.</p>
+              <ul class="entry-proof"><li>40 runs</li><li>22,154 checks</li><li class="meta"><b>Model</b> Claude</li><li class="meta"><b>Lines</b> ≈2K</li><li class="meta"><b>Tokens</b> ≈6B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">09</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a complete idle game about training LLMs</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Scrapers, compute clusters, prestige loops, audio and saves — ~15k lines.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 11K</li><li class="meta"><b>Tokens</b> ≈10B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">10</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a second interactive simulation prototype end-to-end</h4>
+                <span class="time-chip t-week">~2 days</span>
+              </div>
+              <p>Architecture, systems design, UI, audio, a test suite and documentation — delivered in one sprint.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 14K</li><li class="meta"><b>Tokens</b> ≈20B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">11</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Developed a heredity and trait-inheritance mod for a farm-life game</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Modelled trait inheritance across generations, implemented in four phases.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 18K</li><li class="meta"><b>Tokens</b> ≈8B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">12</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Wrote a media-library plugin that migrates file paths across operating systems</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Dry-run safe and rollback-ready — fixed a library half-broken by a platform move.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> ≈700</li><li class="meta"><b>Tokens</b> ≈6B</li></ul>
+            </div>
+          </li>
+          
+          <li class="entry reveal">
+            <span class="entry-no">13</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Developed a browser extension integrating a self-hosted media catalog into streaming interfaces</h4>
+                <span class="time-chip t-week">8 days</span>
+              </div>
+              <p>DOM emulation, player integration and an end-to-end test suite — 387 commits to a v1.6.1 release.</p>
+              <ul class="entry-proof"><li>387 commits</li><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈14K</li><li class="meta"><b>Tokens</b> ≈15B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">14</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Developed a multi-format browser-extension framework with per-site adapters</h4>
+                <span class="time-chip t-month">a few weeks</span>
+              </div>
+              <p>Per-site adapters, an injection layer, unit/end-to-end/smoke suites, packaging and CI.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈20K</li><li class="meta"><b>Tokens</b> ≈40B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">15</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a genetics and life-history simulation sandbox in Rust</h4>
+                <span class="time-chip t-month">3 weeks</span>
+              </div>
+              <p>An ECS-based sandbox with Mendelian pedigree validation and 10,000-agent performance benchmarks.</p>
+              <ul class="entry-proof"><li>10k-character benchmarks</li><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈40K</li><li class="meta"><b>Tokens</b> ≈60B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">16</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built an incremental population-dynamics simulation game</h4>
+                <span class="time-chip t-week">a week</span>
+              </div>
+              <p>Trait inheritance, economy systems and stochastic events, with save validation and a full test suite.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈25K</li><li class="meta"><b>Tokens</b> ≈25B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">17</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a full-stack classifieds marketplace platform</h4>
+                <span class="time-chip t-flash">⚡ 1 DAY</span>
+              </div>
+              <p>Dashboard, REST API, database schema, job queue, ingestion scraper, ML classification service, Docker and OpenAPI docs.</p>
+              <ul class="entry-proof"><li>~18.5k lines</li><li>5 packages</li><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> 17.8K</li><li class="meta"><b>Tokens</b> ≈5B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">18</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Recovered a corrupted Kanban planning board from dangling commits</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Weeks of task state reconstructed from orphaned commits and worktrees.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> —</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">19</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Wrapped the CosyVoice 3 speech model into a self-hosted service</h4>
+                <span class="time-chip t-flash">⚡ 1 day</span>
+              </div>
+              <p>OpenAI-compatible API, web UI, zero-shot voice cloning, per-line emotion.</p>
+              <ul class="entry-proof"><li>~3.4k lines</li><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> 3.4K</li><li class="meta"><b>Tokens</b> ≈4B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">20</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Ran a music-generation demo Space locally</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Explored the official MiniMaxAI Music 3 Space on local GPUs — streaming playback and its composer UI.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> —</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">21</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a modular generative-fiction scripting framework</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Shared runtime, a build pipeline emitting standalone bundles, and a management dashboard.</p>
+              <ul class="entry-proof"><li>~23k lines</li><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 26.8K</li><li class="meta"><b>Tokens</b> ≈25B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">22</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Developed a DOM-customisation toolkit for browsers</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>One core shipped as a userscript and two extension formats, with live-site integration tests.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek</li><li class="meta"><b>Lines</b> 5K</li><li class="meta"><b>Tokens</b> ≈12B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">23</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Adapted an existing Zonos3 voice demo</h4>
+                <span class="time-chip t-week">2 weeks</span>
+              </div>
+              <p>Swapped an existing demo Space to public checkpoints so it runs without private features — 91 voices, cloning and steering controls.</p>
+              <ul class="entry-proof"><li>91 voices</li><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> 1 commit</li><li class="meta"><b>Tokens</b> ≈8B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">24</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Automated disk mounting and health monitoring for my workstation</h4>
+                <span class="time-chip t-week">days</span>
+              </div>
+              <p>Hotplug-aware mounting, SMART checks and automatic filesystem repair.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈600</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">25</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a dual-link network failover with quality probing</h4>
+                <span class="time-chip t-week">days</span>
+              </div>
+              <p>Two internet links, latency/loss scoring, automatic switching.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈1K</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">26</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a bootable rescue drive with an AI coding agent inside</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>A live OS with a full AI toolchain plus a Windows repair partition — built to migrate a Framework 13 laptop.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈400</li><li class="meta"><b>Tokens</b> ≈1B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">27</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Rebuilt a fork of a video-wallpaper plugin for Linux desktops</h4>
+                <span class="time-chip t-week">a weekend</span>
+              </div>
+              <p>New tiling mode, native hardware decoder and packaging — 25 commits in one burst.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> 7.6K</li><li class="meta"><b>Tokens</b> ≈15B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">28</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Reverse-engineered a Bluetooth headset's serial protocol</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Recovered command codes and framing from a vendor SDK; wrote a control tool and docs.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈900</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">29</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Moved my entire workstation to code-managed, reproducible configuration</h4>
+                <span class="time-chip t-month">ongoing · 50 commits</span>
+              </div>
+              <p>Two machines, ~30 modules, secrets, CI and a self-installing OS image.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> 6.9K</li><li class="meta"><b>Tokens</b> ≈10B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">30</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Migrated a Pavo 30 drone's Betaflight firmware and radio link</h4>
+                <span class="time-chip t-fast">an evening</span>
+              </div>
+              <p>4.2.6 → 2026.6.2, SBUS → CRSF, full backups, diffs and a migration report with rollback notes.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈2K</li><li class="meta"><b>Tokens</b> ≈1B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">31</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built an in-game bridge that lets an AI play Graveyard Keeper 2 for real</h4>
+                <span class="time-chip t-flash">⚡ 1 day</span>
+              </div>
+              <p>Code on the game's main thread, hot-reload, an on-screen HUD, real inputs only.</p>
+              <ul class="entry-proof"><li>384 test cases</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 25K</li><li class="meta"><b>Tokens</b> 760M</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">32</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a clean-room server emulator for a classic 2D MMORPG</h4>
+                <span class="time-chip t-flash">⚡ 6 DAYS</span>
+              </div>
+              <p>Protocol research from scratch: world server, login, maps, quests, combat, shops, admin console, live-map tooling and automated tests — the original game client connects.</p>
+              <ul class="entry-proof"><li>3,654 commits</li><li>1,370 files · ~482k lines</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 476K</li><li class="meta"><b>Tokens</b> ≈43B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">33</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a proof language for reverse-engineering evidence</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Claims, samples and evidence, plus an adapter for the game protocol.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 17.6K</li><li class="meta"><b>Tokens</b> 320M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">34</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a deterministic state-machine framework for driving a retro game client</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Event-sourced world model, mock-tested actions, replay testing and dry-run safety gates.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 24K</li><li class="meta"><b>Tokens</b> ≈100M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">35</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a voxel-based physiology and wound-simulation game</h4>
+                <span class="time-chip t-week">3 days</span>
+              </div>
+              <p>Tissue-layer voxel models, procedural wound geometry and cross-sectional surgical repair — plus procedural world generation, inventory, audio and persistence.</p>
+              <ul class="entry-proof"><li>198 commits</li><li>960 tests</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 154K</li><li class="meta"><b>Tokens</b> 7.4B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">36</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a real-time soft-body tearing and cross-section demo</h4>
+                <span class="time-chip t-week">4 days</span>
+              </div>
+              <p>A 56,447-vertex character driven by a custom soft-body solver — limbs separate with torn mesh and generated cross-sections.</p>
+              <ul class="entry-proof"><li>56,447 vertices</li><li>65 tests</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 9.1K</li><li class="meta"><b>Tokens</b> 1.4B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">37</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Prototyped dynamic volumetric cross-section rendering of anatomical meshes</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Procedural state visualisation, a live viewer and motion sequences for high-resolution body meshes.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 3.2K</li><li class="meta"><b>Tokens</b> ≈300M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">38</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Mined 1,443 sessions to find every missing tool on my system</h4>
+                <span class="time-chip t-fast">1 day of analysis</span>
+              </div>
+              <p>1,141 failed commands across 100 missing tools — catalogued and fixed.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈10K</li><li class="meta"><b>Tokens</b> 50M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">39</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Migrated to a new PC with a self-installing OS image</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Custom installer, remote-console runbook, full home-profile port, zero lost data.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈2K</li><li class="meta"><b>Tokens</b> 1.1B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">40</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Forensically benchmarked my new machine against the old one</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Baselines rebuilt from old logs: local LLM 10.6× faster, storage 3.9×.</p>
+              <ul class="entry-proof"><li>10.6× LLM</li><li>3.9× storage</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈1K</li><li class="meta"><b>Tokens</b> 40M</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">41</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Signed my entire boot chain with custom keys</h4>
+                <span class="time-chip t-fast">an evening</span>
+              </div>
+              <p>Secure Boot across all kernels and bootloaders.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈500</li><li class="meta"><b>Tokens</b> 20M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">42</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Stood up a local LLM service on my AMD GPU</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Native GPU inference, 32k context, RAM/VRAM guardrails — private models, always available.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈500</li><li class="meta"><b>Tokens</b> 20M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">43</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a five-workflow AI video-editing lab</h4>
+                <span class="time-chip t-week">~3 days</span>
+              </div>
+              <p>Script-driven cutting, a vision-model director, signal montage and optimization search.</p>
+              <ul class="entry-proof"><li>280 videos</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 8.9K</li><li class="meta"><b>Tokens</b> 2.8B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">44</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a batch 3D auto-rigging pipeline on an AMD GPU</h4>
+                <span class="time-chip t-week">5 days</span>
+              </div>
+              <p>Ported the TokenRig/SkinTokens rigging models from CUDA; 42 characters rigged, 41/41 validated.</p>
+              <ul class="entry-proof"><li>41/41 validated</li><li>1,993 assets surveyed</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 42.9K</li><li class="meta"><b>Tokens</b> ≈1.5B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">45</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Ported a text-to-motion and neural soft-tissue pipeline from CUDA to ROCm</h4>
+                <span class="time-chip t-week">2 days</span>
+              </div>
+              <p>Kimodo text-to-motion, rig retargeting and the NeDO deformable optimizer running on a consumer AMD card, with constraint authoring and evaluation metrics.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 20.9K</li><li class="meta"><b>Tokens</b> ≈1.2B</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">46</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built a cast-style receiver for my TV</h4>
+                <span class="time-chip t-week">3 days</span>
+              </div>
+              <p>Web sender, command-line client, browser extension and phone mirroring — six milestones, security-reviewed.</p>
+              <ul class="entry-proof"><li>~69k lines</li><li>95 commits</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 60.6K</li><li class="meta"><b>Tokens</b> 430M</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">47</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Reverse-engineered a walking pad and built a privacy-first controller app</h4>
+                <span class="time-chip t-flash">⚡ 1 day</span>
+              </div>
+              <p>Bluetooth protocol recovered from the official app and live hardware — no internet permission, no ads, live-verified safety.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 13.8K</li><li class="meta"><b>Tokens</b> 320M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">48</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Ported 19 game-client plugins with a fail-closed safety kernel</h4>
+                <span class="time-chip t-week">4 days</span>
+              </div>
+              <p>Walking, combat, skilling, quests, trader analytics and an auction flipper for an MMORPG private-server client — every action safety-gated.</p>
+              <ul class="entry-proof"><li>19 plugins</li><li>224 files</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 54.5K</li><li class="meta"><b>Tokens</b> 3.7B</li>
+            </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">49</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Built an in-game market-data pipeline and price analytics</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>A week of read-only tracking on a private server’s trading post: 1,105 offers, 174 items, 193 sellers, hourly reports.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈1K</li><li class="meta"><b>Tokens</b> ≈50M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">50</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Locally adapted an open image-to-vector Space</h4>
+                <span class="time-chip t-fast">1 day</span>
+              </div>
+              <p>Modified an open model’s demo Space into a runnable local workbench with a custom streaming UI.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈700</li><li class="meta"><b>Tokens</b> 70M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">51</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>And this page, obviously</h4>
+                <span class="time-chip t-fast">an afternoon</span>
+              </div>
+              <p>Designed, built and shipped with AI help. It had to earn its place on the list.</p>
+            <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈3K</li><li class="meta"><b>Tokens</b> 20M</li></ul>
+            </div>
+          </li>
+        </ol>
+        <p class="log-note">Token figures include cached context reads — exact where the logs exist, approximated for older tools · line counts are measured from the built code.</p>
+      </div>
+    </section>
+
+    <!-- Raw numbers -->
+    <section class="section numbers-section" id="numbers">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">02 · Flight recorder</p>
+        <h2>The raw numbers</h2>
+        <p class="section-intro">For the curious. The log above is the story; these are the receipts.</p>
+      </div>
+
+      <details class="recorder reveal">
+        <summary>Show the receipts <span aria-hidden="true">▾</span></summary>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Raw activity measures from the year</caption>
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Figure</th><th scope="col">Note</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Measure">Agent sessions (primary tool)</th>
+                <td data-label="Figure"><strong>1,752</strong></td>
+                <td data-label="Note">1,344 substantive after removing short summary/test sessions</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Tool actions</th>
+                <td data-label="Figure"><strong>309,650</strong></td>
+                <td data-label="Note">223,669 terminal commands · 54,202 file edits/writes · 24,727 reads · 2,994 helper-agent launches · 1,548 web lookups</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Messages</th>
+                <td data-label="Figure"><strong>260,986</strong></td>
+                <td data-label="Note">Across a 36-day window in one tool</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Tokens</th>
+                <td data-label="Figure"><strong>66.7B read</strong></td>
+                <td data-label="Note">Cached context reads — plus 552M generated (352M in · 94M out · 106M reasoning). The heaviest single week hit 45.5B reads</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Primary models</th>
+                <td data-label="Figure"><strong>Flash + Pro</strong></td>
+                <td data-label="Note">A fast workhorse model for most agent loops, a heavier reasoning model for the hard parts</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Lines of code</th>
+                <td data-label="Figure"><strong>≈ 955K</strong></td>
+                <td data-label="Note">Across the year's 20 biggest builds (largest single one: ~482k lines)</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">AI compute spend</th>
+                <td data-label="Figure"><strong>≈ $426</strong></td>
+                <td data-label="Note">Roughly $12 a day for the year's metered API usage</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Sessions in a second tool</th>
+                <td data-label="Figure"><strong>3,630</strong></td>
+                <td data-label="Note">Across 71 active days; peak of 509 sessions in a single day</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Measure">Code committed</th>
+                <td data-label="Figure"><strong>~1,737</strong></td>
+                <td data-label="Note">Local commits across 30 repositories</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">Different tools keep separate records and cover different months — these figures are not meant to be added together, and session counts include parallel helper agents and short test runs. A few private or half-finished projects are left off the log.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+          <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-24 20 20)"/>
+          <ellipse cx="20" cy="20" rx="14" ry="5.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55" transform="rotate(32 20 20)"/>
+          <circle cx="34" cy="13" r="2" fill="#5ee7ff"/>
+        </svg>
+        <div>
+          <strong>MY YEAR IN AI</strong>
+          <p>One person. A fleet of AI agents. A year of shipping.</p>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-ghost btn-small" id="share-footer" type="button">Copy link</button>
+        <a class="btn btn-ghost btn-small" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+    <p class="footer-fineprint">The log is roughly chronological · A few private projects are left out · Hosted on GitHub Pages</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
