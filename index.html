@@ -11,12 +11,12 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="My Year in AI · The Build Log">
-  <meta property="og:description" content="One person. A fleet of AI agents. Fifty builds in a year — most measured in days, not weeks.">
+  <meta property="og:description" content="One person. A fleet of AI agents. Fifty-plus builds in a year — most measured in days, not weeks.">
   <meta property="og:url" content="https://sureiya.github.io/my-year-in-ai/">
   <meta property="og:image" content="https://sureiya.github.io/my-year-in-ai/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="My Year in AI · The Build Log">
-  <meta name="twitter:description" content="One person. A fleet of AI agents. Fifty builds in a year — most measured in days, not weeks.">
+  <meta name="twitter:description" content="One person. A fleet of AI agents. Fifty-plus builds in a year — most measured in days, not weeks.">
   <meta name="twitter:image" content="https://sureiya.github.io/my-year-in-ai/og-card.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -73,13 +73,13 @@
           <span class="title-line title-gradient">IN AI</span>
         </h1>
         <p class="hero-lede">
-          One person. A fleet of AI agents. Fifty-something things built in a year —
-          <strong>most measured in days, not weeks.</strong>
+          One person. A fleet of AI agents. A year of shipping things that usually take a team —
+          <strong>undocumented protocols reversed, an OS migrated hands-free, hardware spoken to over raw buses.</strong>
         </p>
         <dl class="hero-stats" aria-label="Headline numbers">
           <div>
             <dt>Builds this year</dt>
-            <dd><span data-count="51">51</span></dd>
+            <dd><span data-count="56">56</span></dd>
           </div>
           <div>
             <dt>Biggest single sprint</dt>
@@ -138,7 +138,7 @@
       <div class="section-head reveal">
         <p class="section-eyebrow">01 · The flight log</p>
         <h2>What actually got built</h2>
-        <p class="section-intro">Roughly chronological. The rail on the left shows where each stretch falls in the year; the chip on each entry shows how long it took.</p>
+        <p class="section-intro">Roughly chronological. The rail shows where each stretch falls in the year; the chip on each entry shows how long it took.</p>
       </div>
 
       <div class="legend-inline" aria-hidden="true">
@@ -469,7 +469,7 @@
                 <h4>Reverse-engineered a Bluetooth headset's serial protocol</h4>
                 <span class="time-chip t-fast">1 day</span>
               </div>
-              <p>Recovered command codes and framing from a vendor SDK; wrote a control tool and docs.</p>
+              <p>Recovered the undocumented command set and framing; wrote a control tool and docs.</p>
             <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek V4 Pro</li><li class="meta"><b>Lines</b> ≈900</li><li class="meta"><b>Tokens</b> ≈2B</li></ul>
             </div>
           </li>
@@ -514,7 +514,7 @@
                 <h4>Built a clean-room server emulator for a classic 2D MMORPG</h4>
                 <span class="time-chip t-flash">⚡ 6 DAYS</span>
               </div>
-              <p>Protocol research from scratch: world server, login, maps, quests, combat, shops, admin console, live-map tooling and automated tests — the original game client connects.</p>
+              <p>Every opcode mapped from live captures, then rebuilt from scratch: world server, login, maps, quests, combat, shops, admin console, live-map tooling and automated tests — the original game client connects.</p>
               <ul class="entry-proof"><li>3,654 commits</li><li>1,370 files · ~482k lines</li><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> 476K</li><li class="meta"><b>Tokens</b> ≈43B</li>
             </ul>
             </div>
@@ -591,6 +591,29 @@
             <span class="entry-no">39</span>
             <div class="entry-card">
               <div class="entry-title">
+                <h4>Built a time-control mod for a Unity game with a mod loader</h4>
+                <span class="time-chip t-fast">a day</span>
+              </div>
+              <p>A BepInEx IL2CPP mod with nine time-scale levels, an on-screen HUD and a money editor, built against a live game process.</p>
+              <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈1K</li><li class="meta"><b>Tokens</b> ≈20M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">40</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Sandboxed a torrent client so every packet routes through Tor</h4>
+                <span class="time-chip t-week">days</span>
+              </div>
+              <p>A network-level sandbox: all traffic forced through Tor, UDP rejected, DNS resolved over Tor — downloads still browsable locally.</p>
+              <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈400</li><li class="meta"><b>Tokens</b> ≈20M</li></ul>
+            </div>
+          </li>
+
+          <li class="entry reveal">
+            <span class="entry-no">41</span>
+            <div class="entry-card">
+              <div class="entry-title">
                 <h4>Migrated to a new PC with a self-installing OS image</h4>
                 <span class="time-chip t-week">2 days</span>
               </div>
@@ -599,7 +622,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">40</span>
+            <span class="entry-no">42</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Forensically benchmarked my new machine against the old one</h4>
@@ -611,7 +634,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">41</span>
+            <span class="entry-no">43</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Signed my entire boot chain with custom keys</h4>
@@ -622,7 +645,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">42</span>
+            <span class="entry-no">44</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Stood up a local LLM service on my AMD GPU</h4>
@@ -633,7 +656,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">43</span>
+            <span class="entry-no">45</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Built a five-workflow AI video-editing lab</h4>
@@ -645,7 +668,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">44</span>
+            <span class="entry-no">46</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Built a batch 3D auto-rigging pipeline on an AMD GPU</h4>
@@ -657,7 +680,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">45</span>
+            <span class="entry-no">47</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Ported a text-to-motion and neural soft-tissue pipeline from CUDA to ROCm</h4>
@@ -668,7 +691,41 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">46</span>
+            <span class="entry-no">48</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Administered a Google TV streamer entirely over wireless ADB</h4>
+                <span class="time-chip t-fast">an evening</span>
+              </div>
+              <p>Discovered the randomised pairing port via mDNS, then drove key events, app installs, screenshots and logcat from the desk — now a reusable skill.</p>
+              <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈500</li><li class="meta"><b>Tokens</b> ≈20M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">49</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Turned an Android phone into a wireless webcam</h4>
+                <span class="time-chip t-fast">an evening</span>
+              </div>
+              <p>ADB over the tailnet, camera capture streamed into a virtual video device — with discovery and automatic reconnects.</p>
+              <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈400</li><li class="meta"><b>Tokens</b> ≈20M</li></ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <span class="entry-no">50</span>
+            <div class="entry-card">
+              <div class="entry-title">
+                <h4>Drove DDR5 RAM lighting over the system management bus</h4>
+                <span class="time-chip t-fast">a day</span>
+              </div>
+              <p>Talked to the modules’ SMBus controller directly — CPU/GPU-load-reactive lighting and a sleep-off hook, no vendor software.</p>
+              <ul class="entry-proof"><li class="meta"><b>Model</b> DeepSeek Flash</li><li class="meta"><b>Lines</b> ≈500</li><li class="meta"><b>Tokens</b> ≈20M</li></ul>
+            </div>
+          </li>
+
+          <li class="entry reveal">
+            <span class="entry-no">51</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Built a cast-style receiver for my TV</h4>
@@ -680,7 +737,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">47</span>
+            <span class="entry-no">52</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Reverse-engineered a walking pad and built a privacy-first controller app</h4>
@@ -691,7 +748,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">48</span>
+            <span class="entry-no">53</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Ported 19 game-client plugins with a fail-closed safety kernel</h4>
@@ -703,7 +760,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">49</span>
+            <span class="entry-no">54</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Built an in-game market-data pipeline and price analytics</h4>
@@ -714,7 +771,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">50</span>
+            <span class="entry-no">55</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>Locally adapted an open image-to-vector Space</h4>
@@ -725,7 +782,7 @@
             </div>
           </li>
           <li class="entry reveal">
-            <span class="entry-no">51</span>
+            <span class="entry-no">56</span>
             <div class="entry-card">
               <div class="entry-title">
                 <h4>And this page, obviously</h4>
